@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تمرین سبد خرید JavaScript</title>
+
+    <script src="cart.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f4f7f5;
+            color: #26342e;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .shop {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .product-card,
+        .cart {
+            background: white;
+            border: 1px solid #e1e7e3;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .product-card h3 {
+            font-size: 16px;
+        }
+
+        .product-card p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        button {
+            padding: 10px;
+            border: 0;
+            border-radius: 7px;
+            background: #167d56;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .add-to-cart {
+            width: 100%;
+        }
+
+        .cart {
+            align-self: start;
+        }
+
+        #cart-items {
+            padding-right: 20px;
+            line-height: 2.2;
+            font-size: 13px;
+        }
+
+        #cart-total {
+            color: #167d56;
+            font-weight: bold;
+        }
+
+        #status {
+            font-size: 13px;
+            color: #167d56;
+            min-height: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .shop {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>فروشگاه تمرینی نت‌طب</h1>
+
+        <p id="status"></p>
+
+        <div class="shop">
+
+            <section id="product-list" class="products">
+            </section>
+
+          <aside class="cart">
+
+            <h2>سبد خرید</h2>
+
+            <p>
+               تعداد کل محصولات:
+              <strong id="cart-count">۰</strong>
+            </p>
+
+           <button type="button" id="clear-cart">
+            خالی کردن سبد خرید
+           </button>
+
+           <ul id="cart-items"></ul>
+  
+           <hr>
+
+           <p>
+             مبلغ کل:
+             <strong id="cart-total">۰ تومان</strong>
+            </p>
+ 
+         </aside>
+
+
+        </div>
+
+    </main>
+
+</body>
+</html>
